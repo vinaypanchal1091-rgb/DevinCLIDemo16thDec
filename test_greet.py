@@ -13,13 +13,20 @@ class TestGreet(unittest.TestCase):
         return buf.getvalue()
 
     def test_default_name(self):
-        self.assertEqual(self._capture().strip(), "Hello, World! Welcome to Python.")
+        self.assertEqual(
+            self._capture().strip(), "Hello, World! Welcome to Python."
+        )
 
     def test_custom_name(self):
-        self.assertEqual(self._capture("Vinay").strip(), "Hello, Vinay! Welcome to Python.")
+        self.assertEqual(
+            self._capture("Vinay").strip(),
+            "Hello, Vinay! Welcome to Python.",
+        )
 
     def test_empty_name(self):
-        self.assertEqual(self._capture("").strip(), "Hello, ! Welcome to Python.")
+        self.assertEqual(
+            self._capture("").strip(), "Hello, ! Welcome to Python."
+        )
 
     def test_output_ends_with_newline(self):
         self.assertTrue(self._capture().endswith("\n"))
